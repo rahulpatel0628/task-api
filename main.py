@@ -80,5 +80,15 @@ def delete_task(task_id: int):
     for index,task in enumerate(tasks):
         if task['id']==task_id:
             tasks.pop(index)
-            return
+        
     raise HTTPException(status_code=404,detail=f"Task {task_id} not found")
+
+@app.get('/tasks')
+def get_tasks(done: bool | None=Query(default=None),
+              search: str | None=Query(default=None)):
+    result = tasks
+    if done is not None:
+        result = [task for task in result if task['done']==done]
+    if search is not None:
+        result = [task for task in result if search.lower() in task['title']]
+    return result
