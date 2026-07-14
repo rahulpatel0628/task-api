@@ -51,7 +51,7 @@ def get_task(task_id: int):
 @app.post('/tasks',status_code=status.HTTP_201_CREATED)
 def create_task(task: CreateTask):
     if task.title.strip()=="":
-        raise HTTPException(status_code=401,detail="Task cannot be empty")
+        raise HTTPException(status_code=400,detail="Task cannot be empty")
     new_task={
         'id':max([t['id'] for t in tasks],default=0) + 1,
         'title':task.title,
@@ -59,3 +59,18 @@ def create_task(task: CreateTask):
     }
     tasks.append(new_task)
     return new_task
+
+@app.put('/tasks/{task_id}')
+def update_task(task_id: int, update: UpdateTask):
+    for task in tasks:
+        if task['id']==task_id:
+            if update.title is None and update.done is None:
+                raise HTTPException(status_code=401,detail="TItle or Done")
+            if update.title is not None:
+                if update.title.strip()=="":
+                    raise HTTPException(status_code=401,detail="Title cannot be empty")
+                task['title']=update.title
+            if update.done is not None:
+                task['done']=update.done
+            return task
+    raise HTTPException(status_code=401,detail=f"Task {task_id} not found")
