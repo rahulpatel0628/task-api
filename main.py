@@ -92,3 +92,14 @@ def get_tasks(done: bool | None=Query(default=None),
     if search is not None:
         result = [task for task in result if search.lower() in task['title']]
     return result
+
+@app.get('/stat')
+def stats():
+
+    total = len(tasks)
+    done = [done for done in tasks if tasks['done']]
+    return{
+        "total":total,
+        "done":done,
+        "open":total-done
+    }
