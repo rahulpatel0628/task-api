@@ -48,3 +48,14 @@ def get_task(task_id: int):
             return task
     raise HTTPException(status_code=404,detail=f"Task {task_id} not found")
 
+@app.post('/tasks',status_code=status.HTTP_201_CREATED)
+def create_task(task: CreateTask):
+    if task.title.strip()=="":
+        raise HTTPException(status_code=401,detail="Task cannot be empty")
+    new_task={
+        'id':max([t['id'] for t in tasks],default=0) + 1,
+        'title':task.title,
+        'done':False
+    }
+    tasks.append(new_task)
+    return new_task
