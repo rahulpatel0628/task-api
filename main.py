@@ -87,12 +87,18 @@ def delete_task(task_id: int):
 
 @app.get('/tasks')
 def get_tasks(done: bool | None=Query(default=None),
-              search: str | None=Query(default=None)):
+              search: str | None=Query(default=None),
+              limit: int | None=Query(default=None,ge=1),
+              offset:int = Query(default=0,gt=0)):
     result = tasks
     if done is not None:
         result = [task for task in result if task['done']==done]
     if search is not None:
         result = [task for task in result if search.lower() in task['title']]
+    if limit is not None:
+        result = result[offset:offset + limit]
+    else:
+        result = result[offset:]
     return result
 
 @app.get('/stat')
