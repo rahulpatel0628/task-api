@@ -29,6 +29,8 @@ tasks = [
     }
 ]
 
+initial_task = [task.copy() for task in tasks]
+
 @app.get('/')
 def home():
     return { "name": "Task API", "version": "1.0", "endpoints": ["/tasks"] }
@@ -102,4 +104,12 @@ def stats():
         "total":total,
         "done":done,
         "open":total-done
+    }
+
+@app.get('/reset')
+def reset():
+    global tasks
+    tasks = [task.copy() for task in initial_task]
+    return{
+        'messages':'Task Reset Successfully'
     }
