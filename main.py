@@ -1,0 +1,30 @@
+from fastapi import FastAPI,HTTPException,status,Query
+from pydantic import BaseModel
+from typing import Optional
+
+app = FastAPI(title="Task API",version="1.0")
+
+class CreateTask(BaseModel):
+    title: str
+
+class UpdateTask(BaseModel):
+    title: Optional[str] = None
+    done: Optional[bool] = None
+
+tasks = [
+    {
+        'id':1,
+        'title':'learn python',
+        'done':False
+    },
+    {
+        'id':2,
+        'title':'learn Java',
+        'done':False
+    },
+    {
+        'id':3,
+        'title':'learn cpp',
+        'done':False
+    }
+]
